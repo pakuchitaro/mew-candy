@@ -70,14 +70,24 @@ button:disabled{opacity:.45;cursor:default}
 .skins button{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:4px 12px 4px 6px;font-size:14px;border-radius:999px;background:var(--glass2);color:var(--on);border:2px solid transparent}
 .skins button i{width:22px;height:22px;border-radius:50%;border:2px solid #fff;flex:none}
 .skins button[aria-pressed=true]{background:var(--k1);color:var(--k1i);border-color:var(--k1)}
-.dayrow{display:flex;align-items:center;gap:8px;margin-top:18px;flex-wrap:wrap}
-.dayrow button{background:var(--glass2);color:var(--on);min-width:44px;padding:8px 12px}
-.dayrow input{width:auto;background:var(--k1);color:var(--kink);border:0;font-weight:700}
-.dayrow .wd{font-weight:700;font-size:18px}
+.dayrow{display:flex;align-items:center;gap:6px;margin-top:18px;flex-wrap:nowrap}
+.dayrow button{flex:none;display:inline-flex;align-items:center;justify-content:center;background:var(--glass2);color:var(--on);min-width:40px;padding:6px 8px}
+.datebox{flex:1;min-width:0;display:flex;align-items:center;gap:4px;margin:0;background:var(--k1);color:var(--kink);border-radius:12px;padding-right:10px;cursor:pointer}
+.datebox .wd{flex:none;font-weight:800;font-size:15px;color:var(--k1i);white-space:nowrap}
 .dayrow button small{font-size:13px;margin:0 2px;opacity:.9}
 .dayrow button.wk{background:var(--glass)}
-.dayrow .today{background:var(--k1);color:var(--k1i)}
-.dayrow .today[hidden]{display:none}
+.todayrow{display:flex;justify-content:flex-end;margin-top:6px}.todayrow:has([hidden]){display:none}
+.todayrow .today{background:var(--k1);color:var(--k1i);min-height:36px;padding:4px 14px;font-size:14px}
+.todayrow .today[hidden]{display:none}
+/* スマホ幅：送りボタンは記号の下に「週」「日」を置いて細くし、日付の欄を広く取る */
+@media(max-width:480px){
+ .dayrow{gap:4px}
+ .dayrow button{flex-direction:column;min-width:32px;padding:3px 4px;line-height:1.1;font-size:15px}
+ .dayrow button small{margin:0}
+ .datebox{padding-right:6px}
+ .datebox input{font-size:15px;padding:10px 0 10px 6px}
+ .datebox .wd{font-size:14px}
+}
 .btns{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
 .add{background:var(--k1);color:var(--k1i);display:flex;align-items:center;justify-content:center;gap:12px;min-height:92px;border-radius:22px;box-shadow:0 6px 0 var(--k1s);transition:transform .08s}
 .add:active{transform:translateY(4px);box-shadow:0 2px 0 var(--k1s)}
@@ -103,14 +113,14 @@ button:disabled{opacity:.45;cursor:default}
 @keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.07)}100%{transform:scale(1)}}
 @media(prefers-reduced-motion:reduce){.pt,.ft,.ring{display:none}.pop{animation:none}}
 .ctrs{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
-.ctr{background:var(--k1);color:var(--kink);border-radius:22px;padding:12px;box-shadow:0 6px 0 var(--k1s);text-align:center}
+.ctr{background:var(--k1);color:var(--kink);border-radius:22px;padding:12px 10px;box-shadow:0 6px 0 var(--k1s);text-align:center}
 .ctr.am{background:var(--k4);color:var(--k4i);box-shadow:0 6px 0 var(--k4s)}
 .ctr label{display:block;font-size:15px;color:var(--k1sub);margin:0}
 .ctr.am label{color:var(--k4i)}
-.cv{display:grid;grid-template-columns:52px minmax(0,1fr) 52px;align-items:center;gap:6px;margin-top:4px}
-.cv input{text-align:center;font-size:44px;font-weight:800;line-height:1;padding:4px 0;background:transparent;border:0;color:inherit;-moz-appearance:textfield;appearance:textfield}
+.cv{display:grid;grid-template-columns:38px minmax(0,1fr) 38px;align-items:center;gap:4px;margin-top:6px}
+.cv input{text-align:center;font-size:var(--nf,34px);height:44px;font-weight:800;line-height:1;padding:4px 0;background:transparent;border:0;color:inherit;-moz-appearance:textfield;appearance:textfield}
 .cv input::-webkit-inner-spin-button,.cv input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
-.cv button{min-height:52px;padding:0;font-size:28px;line-height:1;border-radius:50%;background:var(--k1soft);color:var(--k1i)}
+.cv button{min-height:38px;height:38px;padding:0;font-size:22px;line-height:1;border-radius:50%;background:var(--k1soft);color:var(--k1i)}
 .cv button.plus{background:var(--pink);color:var(--onpri)}
 .ctr.am .cv button{background:var(--k4soft);color:var(--k4bi)}
 .ctr.am .cv button.plus{background:var(--k4b);color:#fff}
@@ -276,7 +286,7 @@ h3{font-size:18px;margin:26px 0 4px;font-weight:800}
 .tabs button{background:var(--soft);color:var(--sub);border:1px solid var(--line)}
 .tabs button[aria-selected=true]{background:var(--pink);color:var(--onpri);border-color:var(--pink)}
 .tp[hidden]{display:none}
-@media(max-width:600px){table{font-size:14px}.mt .mmc{width:35%}.cv input{font-size:38px}.cv{grid-template-columns:46px minmax(0,1fr) 46px}.cv button{min-height:46px}}
+@media(max-width:600px){table{font-size:14px}.mt .mmc{width:35%}.cv{grid-template-columns:34px minmax(0,1fr) 34px}.cv button{min-height:34px;height:34px;font-size:20px}}
 </style>
 <script>/* 前回選んだ見た目を、画面が出る前に当てる（この端末だけの設定） */try{var s=localStorage.getItem('mew-candy-skin');if(s&&s!=='pink')document.documentElement.dataset.skin=s;var z=+localStorage.getItem('mew-candy-zoom');if(z>=50&&z<=200&&z!==100)document.documentElement.style.zoom=z/100}catch(e){}</script>
 </head>
@@ -297,12 +307,11 @@ h3{font-size:18px;margin:26px 0 4px;font-weight:800}
    <div class="dayrow">
     <button id="prevW" class="wk" aria-label="1週間前" title="1週間前">«<small>週</small></button>
     <button id="prevD" aria-label="前の日" title="前の日">‹<small>日</small></button>
-    <input id="day" type="date" aria-label="記録する日">
+    <label class="datebox"><input id="day" type="date" aria-label="記録する日"><span class="wd" id="dayLbl"></span></label>
     <button id="nextD" aria-label="次の日" title="次の日"><small>日</small>›</button>
     <button id="nextW" class="wk" aria-label="1週間後" title="1週間後"><small>週</small>»</button>
-    <span class="wd" id="dayLbl"></span>
-    <button class="today" id="toToday" hidden>今日へ</button>
    </div>
+   <div class="todayrow"><button class="today" id="toToday" hidden>今日へ戻る</button></div>
    <div class="btns">
     <button class="add" id="add1"><b>1</b><span>個<br>獲得</span></button>
     <button class="add four" id="add4"><b>4</b><span>個<br>獲得</span></button>
@@ -557,6 +566,7 @@ function showCounter(){
  const it=getDay(day)||{c:0,a:0};
  if(document.activeElement!==$('cC'))$('cC').value=it.c==null?'':it.c;
  if(document.activeElement!==$('cA'))$('cA').value=it.a;
+ if(typeof fitAll==='function')fitAll();
  $('day').value=day;
  $('dayLbl').textContent=WD[toDate(day).getDay()]+'曜';
  $('toToday').hidden=day===ymd(now());
@@ -569,6 +579,15 @@ function showCounter(){
    :`${dLabel(day)}：1発動あたり ${ev(it.c,it.a)}個（「1回1個か4個」の計算とは合いませんが、正しければそのままで大丈夫です）`;
  }else{st.className='status';st.textContent='＋を押して数えるか、数字をタップして直接入力できます'}
 }
+// カウンターの数字は、桁数と欄の幅に合わせて文字の大きさを決める（3桁・4桁でもはみ出さない）
+function fitNum(el){
+ const len=Math.max(1,(el.value||el.placeholder||'0').length),w=el.clientWidth||60;
+ el.style.setProperty('--nf',Math.max(16,Math.min(34,Math.floor(w/(len*0.62+0.25))))+'px');
+}
+const fitAll=()=>{fitNum($('cC'));fitNum($('cA'))};
+const ctrRO=new ResizeObserver(fitAll);ctrRO.observe(document.querySelector('.ctrs'));
+['cC','cA'].forEach(id=>$(id).addEventListener('input',()=>fitNum($(id))));
+
 // ---- 押したときのエフェクト：アメと星がはじけて「+4」が浮かぶ ----
 const svgCandy=c=>`<svg viewBox="0 0 40 20" width="30" height="15" aria-hidden="true"><path d="M11 10 L1 3 Q-1 10 1 17Z" style="fill:var(--wrapper)"/><path d="M29 10 L39 3 Q41 10 39 17Z" style="fill:var(--wrapper)"/><circle cx="20" cy="10" r="8.5" fill="#fff6dc"/><path d="M15 3.5 Q21 10 15 16.5" style="stroke:${c}" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M22 2.5 Q27.5 10 22 17.5" style="stroke:${c}" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg>`;
 const svgStar=c=>`<svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M10 0 L12.4 7.6 L20 10 L12.4 12.4 L10 20 L7.6 12.4 L0 10 L7.6 7.6Z" style="fill:${c}"/></svg>`;
@@ -729,21 +748,22 @@ function drawChart(){
  const monthOnly=Object.values(months).flat().some(x=>x.d.length===7);
  $('gNote').textContent=gMode==='w'&&monthOnly?'「月のまとめ」で入れた分は日付がないので、週別には入りません。':'';
  if(!has){svg.innerHTML='';return}
- const W0=wrap.clientWidth||600,step0=gMode==='w'?34:52;
- const L=44,R=40,T=18,B=40,H=270;
- const W=Math.max(W0,L+R+data.length*step0),step=(W-L-R)/data.length,ih=H-T-B;
+ // 画面の幅にいつも収める（横にはみ出さない）。棒が細くなったら数字や目盛りを間引く
+ const W=wrap.clientWidth||600,narrow=W<480;
+ const L=narrow?34:44,R=narrow?30:40,T=18,B=40,H=narrow?230:270;
+ const step=(W-L-R)/data.length,ih=H-T-B;
  const mx=Math.max(...data.map(d=>d.a)),top=Math.max(4,Math.ceil(mx/(mx>40?20:4))*(mx>40?20:4));
  const y=v=>T+ih-(v/top)*ih, ye=e=>T+ih-((Math.min(Math.max(e,1),4)-1)/3)*ih;
  let s='';
  for(const v of [0,top/2,top]){s+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" style="stroke:var(--line)"/><text x="${L-8}" y="${y(v)+4}" text-anchor="end">${v}</text>`}
  for(const e of [1,2,3,4])s+=`<text x="${W-R+8}" y="${ye(e)+4}">${e}.0</text>`;
  s+=`<text x="${L-8}" y="${T-6}" text-anchor="end">個</text>`;
- const every=Math.ceil(40/step);
+ const every=Math.ceil((gMode==='m'?44:38)/step); // 日付の文字が重ならない間隔で出す
  data.forEach((d,i)=>{
   const x=L+i*step,bw=step*0.68,bx=x+(step-bw)/2,col=d.t===true?'var(--gold)':'var(--pink)';
   const tip=`${d.full}：${cntTxt(d)}・アメ${d.a}個${d.c?`・期待値${ev(d.c,d.ak)}`:''}${d.i?'・'+d.i:''}${d.t===true?'・キャンチケ使用':d.t===false?'・キャンチケなし':''}`;
   if(d.a)s+=`<rect x="${bx}" y="${y(d.a)}" width="${bw}" height="${T+ih-y(d.a)}" rx="4" style="fill:${col}"><title>${svgEsc(tip)}</title></rect>`;
-  if(d.a&&step>=40)s+=`<text x="${x+step/2}" y="${y(d.a)-5}" text-anchor="middle" style="fill:var(--ink)">${d.a}</text>`;
+  if(d.a&&step>=String(d.a).length*7.5+3)s+=`<text x="${x+step/2}" y="${y(d.a)-5}" text-anchor="middle" style="fill:var(--ink)">${d.a}</text>`;
   if(i%every===0)s+=`<text x="${x+step/2}" y="${H-B+20}" text-anchor="middle">${svgEsc(d.lab)}</text>`;
  });
  // 期待値の折れ線：回数がわかる期間だけをつなぐ
