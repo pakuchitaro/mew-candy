@@ -3,10 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ミュウのアメ記録</title>
-<meta name="claude:search" content="ポケモンスリープのミュウのメインスキルで得たアメを、1個獲得・4個獲得のボタンでその場で記録したり、日ごとの発動回数とアメの合計をカウンターでまとめて入れたりできるトラッカー。週別・月別の棒グラフと期待値の折れ線で推移を見られ、週ごとに行った島とキャンチケの使用を記録して比べられる。月ごとに強化などの自由メモも残せ、メモ帳の過去記録を貼り付けて取り込める。見た目はピンク・夜・海・モノトーンから切り替えられるスマホ向けの記録帳アプリ。">
+<title>Mew Candy</title>
+<meta name="claude:search" content="Mew Candy は、ポケモンスリープのミュウのメインスキルで得たアメを、1個獲得・4個獲得のボタンでその場で記録したり、日ごとの発動回数とアメの合計をカウンターでまとめて入れたりできるトラッカー。週別・月別の棒グラフと期待値の折れ線で推移を見られ、週のまとめを画像にして保存でき、週ごとに行った島とキャンチケの使用を記録して比べられる。月ごとに強化などの自由メモも残せ、メモ帳の過去記録を貼り付けて取り込める。見た目はピンク・夜・海・モノトーンから切り替えられるスマホ向けの記録帳アプリ。">
+<!-- フォントは後から読み込む（届くまでは端末の丸ゴシックで先に画面を出す。起動待ちを減らすため） -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;700;800&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<noscript><link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;700;800&display=swap" rel="stylesheet"></noscript>
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#fde6ef,#24111b);--panel:light-dark(#fff,#331a27);--ink:light-dark(#3a1428,#fbe8f0);--sub:light-dark(#8a5470,#c99ab2);
@@ -15,7 +18,7 @@
 --hero:var(--pink);--heroimg:none;--on:#fff;--onsub:#ffe3ef;--glass:rgba(255,255,255,.16);--glass2:rgba(255,255,255,.22);
 --k1:#fff;--k1i:#c8457d;--k1s:#c8457d;--k1soft:#fde6ef;--k1sub:#8a5470;--kink:#3a1428;
 --k4:#ffe08a;--k4i:#7a4300;--k4s:#c98a12;--k4soft:#fff3cf;--k4b:#e0951a;--k4bi:#a35a00;
---onpri:#fff;--chgbg:light-dark(#ffe9f2,#3a1a2a);--candy:#ee6fa3;--wrapper:#ffd36b;--wrapper2:#f0a92b}
+--onpri:#fff;--chgbg:light-dark(#ffe9f2,#3a1a2a);--candy:#ee6fa3;--wrapper:#ffd36b;--wrapper2:#f0a92b;--k4g:#ffbb33;--fx4:#fff7c2;--c1a:#fff0f6;--c1b:#ffc9de;--c1i:#c8457d;--c1s:#d9578f;--c1st:#ee6fa3}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 /* 夜：いつも暗い配色。藍色の空に月の黄色 */
 :root[data-skin=night]{color-scheme:dark;
@@ -24,7 +27,7 @@
 --on:#fff;--onsub:#c3cbff;--glass:rgba(255,255,255,.08);--glass2:rgba(255,255,255,.14);
 --k1:#262e70;--k1i:#e3e7ff;--k1s:#090d26;--k1soft:#343d8c;--k1sub:#aab3e6;--kink:#f0f2ff;
 --k4:#ffd66b;--k4i:#3b2a00;--k4s:#a9821a;--k4soft:#ffe9a8;--k4b:#c9971a;--k4bi:#4d3800;
---onpri:#0d1230;--chgbg:#222a5e;--candy:#8c98ff;--wrapper:#ffd66b;--wrapper2:#c9971a}
+--onpri:#0d1230;--chgbg:#222a5e;--candy:#8c98ff;--wrapper:#ffd66b;--wrapper2:#c9971a;--k4g:#f0a92b;--fx4:#fffbe0;--c1a:#4a54b8;--c1b:#6b76e0;--c1i:#fff;--c1s:#1c2366;--c1st:#e3e7ff}
 /* 海：水色の海とサンゴ色 */
 :root[data-skin=sea]{
 --bg:light-dark(#e2f4f7,#06232b);--panel:light-dark(#fff,#0b313b);--ink:light-dark(#0b3440,#e2f6f8);--sub:light-dark(#4b7c88,#8fc0c9);
@@ -33,14 +36,14 @@
 --on:#fff;--onsub:#d4f3f8;
 --k1:#fff;--k1i:#0b6b80;--k1s:#0b6b80;--k1soft:#e0f4f7;--k1sub:#4b7c88;--kink:#0b3440;
 --k4:#ffd2bd;--k4i:#7a2e10;--k4s:#d0663c;--k4soft:#ffe8dc;--k4b:#e8724a;--k4bi:#8a3412;
---onpri:#fff;--chgbg:light-dark(#e3f6fa,#0e3b46);--candy:#1592ad;--wrapper:#ffb08c;--wrapper2:#e8724a}
+--onpri:#fff;--chgbg:light-dark(#e3f6fa,#0e3b46);--candy:#1592ad;--wrapper:#ffb08c;--wrapper2:#e8724a;--k4g:#ff9670;--fx4:#fff3ea;--c1a:#eafcff;--c1b:#b3ecf6;--c1i:#0b6b80;--c1s:#1592ad;--c1st:#1592ad}
 /* モノトーン：白黒とグレーだけ */
 :root[data-skin=mono]{
 --bg:light-dark(#f2f2f2,#111);--panel:light-dark(#fff,#1c1c1c);--ink:light-dark(#141414,#eee);--sub:light-dark(#666,#a8a8a8);
 --pink:light-dark(#222,#e6e6e6);--pinkd:light-dark(#000,#fff);--gold:light-dark(#a0a0a0,#7a7a7a);--line:light-dark(#dcdcdc,#333);--soft:light-dark(#f7f7f7,#161616);
 --hero:light-dark(#1a1a1a,#000);--on:#fff;--onsub:#bdbdbd;
 --k1:#fff;--k1i:#111;--k1s:#555;--k1soft:#e8e8e8;--k1sub:#666;--kink:#111;
---k4:#d4d4d4;--k4i:#111;--k4s:#777;--k4soft:#eee;--k4b:#555;--k4bi:#111;
+--k4:#3a3a3a;--k4g:#000;--k4i:#fff;--k4s:#000;--k4soft:#eee;--k4b:#555;--k4bi:#111;--fx4:#fff;--c1a:#f4f4f4;--c1b:#c9c9c9;--c1i:#111;--c1s:#777;--c1st:#555;
 --onpri:light-dark(#fff,#111);--chgbg:light-dark(#ececec,#262626);--candy:#333;--wrapper:#cfcfcf;--wrapper2:#8a8a8a}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:72px}
@@ -89,12 +92,22 @@ button:disabled{opacity:.45;cursor:default}
  .datebox .wd{font-size:14px}
 }
 .btns{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
-.add{background:var(--k1);color:var(--k1i);display:flex;align-items:center;justify-content:center;gap:12px;min-height:92px;border-radius:22px;box-shadow:0 6px 0 var(--k1s);transition:transform .08s}
-.add:active{transform:translateY(4px);box-shadow:0 2px 0 var(--k1s)}
+.add{position:relative;overflow:hidden;background:linear-gradient(135deg,var(--c1a) 0%,var(--c1b) 100%);color:var(--c1i);display:flex;align-items:center;justify-content:center;gap:12px;min-height:92px;border-radius:22px;box-shadow:0 6px 0 var(--c1s);transition:transform .08s}
+.add:active{transform:translateY(4px);box-shadow:0 2px 0 var(--c1s)}
 .add b{font-size:46px;line-height:1}
 .add span{font-size:17px;text-align:left;line-height:1.2}
-.add.four{background:var(--k4);color:var(--k4i);box-shadow:0 6px 0 var(--k4s)}
+/* 4個獲得は「当たり」：きらきらしたグラデーション、星の飾り、ときどき光が走る */
+.add.four{position:relative;overflow:hidden;background:linear-gradient(135deg,var(--k4) 0%,var(--k4g) 100%);color:var(--k4i);box-shadow:0 6px 0 var(--k4s)}
+.add.four b{font-size:56px;text-shadow:0 2px 0 rgba(255,255,255,.45)}
+.add.four::before{content:'';position:absolute;top:30px;right:56px;width:18px;height:18px;background:var(--fx4);clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
+.add.four::after{content:'';position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.55) 50%,transparent 65%);transform:translateX(-120%);animation:shine 3.2s ease-in-out infinite}
+@keyframes shine{0%,65%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
+.add.four i.st{position:absolute;left:14px;bottom:12px;width:11px;height:11px;background:var(--fx4);clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
 .add.four:active{box-shadow:0 2px 0 var(--k4s)}
+/* 右上のキャンディーのアイコン（4個のほうは少し大きく） */
+.add .cdy{position:absolute;top:9px;right:10px;width:38px;height:19px;transform:rotate(-16deg);pointer-events:none}
+.add.four .cdy{width:44px;height:22px}
+@media(max-width:480px){.add .cdy{top:6px;right:6px;width:28px;height:14px}.add.four .cdy{width:32px;height:16px}.add.four::before{top:24px;right:36px;width:14px;height:14px}}
 .toast{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:14px;background:rgba(0,0,0,.18);border-radius:12px;padding:8px 8px 8px 14px}
 .toast[hidden]{display:none}
 .toast button{background:var(--k1);color:var(--k1i);min-height:40px}
@@ -105,27 +118,22 @@ button:disabled{opacity:.45;cursor:default}
 .pt{z-index:5;line-height:0;animation:fly var(--d) cubic-bezier(.15,.75,.3,1) forwards}
 @keyframes fly{0%{transform:translate(-50%,-50%) scale(.2) rotate(0);opacity:1}75%{opacity:1}100%{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1) rotate(var(--r));opacity:0}}
 .ft{z-index:6;font-weight:800;font-size:30px;line-height:1;color:#fff;white-space:nowrap;text-shadow:0 2px 0 var(--k1s),0 0 10px rgba(0,0,0,.25);animation:up 900ms ease-out forwards}
-.ft.big{font-size:48px;color:var(--k4);text-shadow:0 3px 0 var(--k4s),0 0 14px rgba(0,0,0,.3)}
+.ft.big{font-size:48px;color:var(--fx4);text-shadow:0 3px 0 var(--k4s),0 0 14px rgba(0,0,0,.3)}
 @keyframes up{0%{transform:translate(-50%,-30%) scale(.5);opacity:0}25%{transform:translate(-50%,-75%) scale(1.2);opacity:1}100%{transform:translate(-50%,-190%) scale(1);opacity:0}}
 .ring{z-index:4;width:20px;height:20px;border-radius:50%;border:4px solid var(--wrapper);animation:ring 600ms ease-out forwards}
 @keyframes ring{to{width:var(--rs);height:var(--rs);opacity:0;border-width:1px}}
 .pop{animation:pop 300ms ease-out}
 @keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.07)}100%{transform:scale(1)}}
-@media(prefers-reduced-motion:reduce){.pt,.ft,.ring{display:none}.pop{animation:none}}
+/* 押したときのエフェクトは、端末の「動きを減らす」設定（省電力モードなど）でも出す（持ち主の希望） */
 .ctrs{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px}
 .ctr{background:var(--k1);color:var(--kink);border-radius:22px;padding:12px 10px;box-shadow:0 6px 0 var(--k1s);text-align:center}
-.ctr.am{background:var(--k4);color:var(--k4i);box-shadow:0 6px 0 var(--k4s)}
 .ctr label{display:block;font-size:15px;color:var(--k1sub);margin:0}
-.ctr.am label{color:var(--k4i)}
 .cv{display:grid;grid-template-columns:38px minmax(0,1fr) 38px;align-items:center;gap:4px;margin-top:6px}
 .cv input{text-align:center;font-size:var(--nf,34px);height:44px;font-weight:800;line-height:1;padding:4px 0;background:transparent;border:0;color:inherit;-moz-appearance:textfield;appearance:textfield}
 .cv input::-webkit-inner-spin-button,.cv input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
 .cv button{min-height:38px;height:38px;padding:0;font-size:22px;line-height:1;border-radius:50%;background:var(--k1soft);color:var(--k1i)}
 .cv button.plus{background:var(--pink);color:var(--onpri)}
-.ctr.am .cv button{background:var(--k4soft);color:var(--k4bi)}
-.ctr.am .cv button.plus{background:var(--k4b);color:#fff}
 .ctr small{display:block;font-size:13px;color:var(--k1sub)}
-.ctr.am small{color:var(--k4i)}
 .status{margin-top:16px;font-size:14px;color:var(--onsub);min-height:22px}
 .status.warn{color:var(--on);font-weight:700}
 .stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
@@ -207,6 +215,34 @@ h3{font-size:18px;margin:26px 0 4px;font-weight:800}
 .seg button{flex:1;background:var(--glass2);color:var(--on);border:2px solid transparent}
 .seg button[aria-pressed=true]{background:var(--k1);color:var(--k1i);border-color:var(--k1)}
 .seg button{white-space:nowrap;padding:8px 10px}
+.wkmemo label{color:var(--on);margin:0 0 4px;font-size:15px}
+.wkmemo textarea{min-height:64px;background:var(--k1);color:var(--kink);border:0;font-size:16px}
+.seg.opt button{flex:1 1 0;min-width:0;font-size:14px;padding:8px 4px;white-space:nowrap}
+/* 週の欄を縦に詰める：ボタンを低く、余白を小さく、メモの見出しは欄の中の案内文に */
+.wkbox{gap:6px;padding:10px 12px}
+.wkh{margin-bottom:2px}
+.wkhead{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.shot{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:4px 14px 4px 10px;font-size:14px;background:var(--k1);color:var(--k1i);box-shadow:0 3px 0 var(--k1s)}
+.shotbg{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:16px}
+.shotbg[hidden]{display:none}
+.shotbox{background:var(--panel);color:var(--ink);border-radius:18px;padding:14px;width:min(560px,100%);max-height:100%;overflow:auto}
+.shothd{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
+.shothd h2{margin:0;font-size:17px}
+.shothd button{flex:none;white-space:nowrap;min-height:40px}
+#shotImg{display:block;width:100%;height:auto;border-radius:12px;border:1px solid var(--line);-webkit-touch-callout:default}
+.wkrow{gap:6px 8px}
+.wkrow label,.wkrow .lab{font-size:14px}
+.wkrow select{padding:6px 10px;min-height:38px}
+.wkbox .seg button{min-height:36px;padding:4px 6px;font-size:14px}
+.wkmemo label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.wkmemo textarea{min-height:42px;padding:8px 10px}
+.wkreg{margin-top:2px}
+#wkSave{min-height:38px;padding:4px 16px;box-shadow:0 3px 0 var(--k1s)}
+/* スマホ幅：3択は見出しを上の行に置き、ボタンを横幅いっぱいに並べる */
+@media(max-width:560px){.wkopt{gap:2px 8px}.wkopt .lab{width:100%;font-size:13px}.wkopt .seg.opt{flex:1 1 100%}.seg.opt button{font-size:13px;padding:8px 2px}}
+.tk.op{background:var(--soft);color:var(--ink)}
+.wkm{display:block;font-weight:400;font-size:14px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.wkmf{white-space:pre-wrap;font-size:15px;margin:10px 0 0;padding-left:8px;border-left:3px solid var(--gold)}
 .wkreg{justify-content:flex-end}
 .wkreg span{flex:1;font-size:14px;color:var(--onsub)}
 .wkreg span.chg{color:var(--on);font-weight:700}
@@ -219,8 +255,8 @@ h3{font-size:18px;margin:26px 0 4px;font-weight:800}
 .gkey i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
 .gkey i.ln{height:3px;border-radius:2px;vertical-align:3px;width:16px}
 .chw{margin:0 -4px}
-#ch{display:block}
-#ch text{font:13px "M PLUS Rounded 1c",sans-serif;fill:var(--sub)}
+#ch,#dch{display:block}
+#ch text,#dch text{font:13px "M PLUS Rounded 1c",sans-serif;fill:var(--sub)}
 .cmpg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:20px;margin-top:8px}
 .cmpg h3{margin:8px 0 8px;font-size:17px}
 .cr{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:4px 10px;align-items:center;margin-bottom:10px}
@@ -235,6 +271,8 @@ h3{font-size:18px;margin:26px 0 4px;font-weight:800}
 #wkList tr:hover td{background:var(--soft)}
 .tk{display:inline-block;font-size:13px;border-radius:999px;padding:1px 8px;background:var(--soft);color:var(--sub);border:1px solid var(--line)}
 .tk.on{background:var(--k4soft);color:var(--k4i);border-color:var(--k4s)}
+:root[data-skin=mono] .tk.on{color:#111;border-color:#777}
+:root[data-skin=mono] .add.four{box-shadow:0 6px 0 #000,inset 0 0 0 2px #fff}
 .wkh3{margin:22px 0 8px;font-size:17px}
 .wkh3 span{font-size:13px;color:var(--sub);font-weight:400;margin-left:6px}
 .wkd{border-top:1px solid var(--line)}
@@ -302,7 +340,7 @@ h3{font-size:18px;margin:26px 0 4px;font-weight:800}
     <button data-skin="mono" aria-pressed="false"><i style="background:linear-gradient(90deg,#111 50%,#fff 50%)"></i>モノトーン</button>
     <span class="zoom" role="group" aria-label="画面の大きさ"><button id="zOut" aria-label="1%小さく" title="1%小さく（押し続けると連続）">−</button><button id="zVal" title="押すと100%に戻す">100%</button><button id="zIn" aria-label="1%大きく" title="1%大きく（押し続けると連続）">＋</button></span>
    </div>
-   <h1>ミュウのアメ記録</h1>
+   <h1>Mew Candy</h1>
    <p class="sub">発動したらその場でタップ。あとからまとめて入れるときは下のカウンターで</p>
    <div class="dayrow">
     <button id="prevW" class="wk" aria-label="1週間前" title="1週間前">«<small>週</small></button>
@@ -313,8 +351,8 @@ h3{font-size:18px;margin:26px 0 4px;font-weight:800}
    </div>
    <div class="todayrow"><button class="today" id="toToday" hidden>今日へ戻る</button></div>
    <div class="btns">
-    <button class="add" id="add1"><b>1</b><span>個<br>獲得</span></button>
-    <button class="add four" id="add4"><b>4</b><span>個<br>獲得</span></button>
+    <button class="add" id="add1"><svg class="cdy" viewBox="0 0 40 20" aria-hidden="true"><path d="M11 10 L1 3 Q-1 10 1 17Z" style="fill:var(--wrapper)"/><path d="M29 10 L39 3 Q41 10 39 17Z" style="fill:var(--wrapper)"/><circle cx="20" cy="10" r="8.5" fill="#fff6dc" style="stroke:var(--wrapper2)" stroke-width="1"/><path d="M15 3.5 Q21 10 15 16.5" style="stroke:var(--candy)" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M22 2.5 Q27.5 10 22 17.5" style="stroke:var(--candy)" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg><b>1</b><span>個<br>獲得</span></button>
+    <button class="add four" id="add4"><svg class="cdy" viewBox="0 0 40 20" aria-hidden="true"><path d="M11 10 L1 3 Q-1 10 1 17Z" style="fill:var(--wrapper)"/><path d="M29 10 L39 3 Q41 10 39 17Z" style="fill:var(--wrapper)"/><circle cx="20" cy="10" r="8.5" fill="#fff6dc" style="stroke:var(--wrapper2)" stroke-width="1"/><path d="M15 3.5 Q21 10 15 16.5" style="stroke:var(--candy)" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M22 2.5 Q27.5 10 22 17.5" style="stroke:var(--candy)" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg><i class="st" aria-hidden="true"></i><b>4</b><span>個<br>獲得</span></button>
    </div>
    <div class="toast" id="toast" hidden><span id="toastMsg"></span><button id="undo">取り消す</button></div>
    <div class="ctrs">
@@ -331,7 +369,7 @@ h3{font-size:18px;margin:26px 0 4px;font-weight:800}
    </div>
    <p class="status" id="status">読み込み中…</p>
    <div class="wkbox">
-    <p class="wkh">この週 <b id="wkLbl"></b></p>
+    <div class="wkhead"><p class="wkh">この週 <b id="wkLbl"></b></p><button id="shotBtn" class="shot" title="この週のまとめを画像にする"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M8.5 5.5 L10 3.5 H14 L15.5 5.5 H19 A2 2 0 0 1 21 7.5 V17.5 A2 2 0 0 1 19 19.5 H5 A2 2 0 0 1 3 17.5 V7.5 A2 2 0 0 1 5 5.5 Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="12.5" r="3.6" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.6" cy="8.6" r="1" fill="currentColor"/></svg>スクショ</button></div>
     <div class="wkrow">
      <label for="isl">行った島</label>
      <select id="isl"><option value="">未記録</option></select>
@@ -340,6 +378,15 @@ h3{font-size:18px;margin:26px 0 4px;font-weight:800}
      <span class="lab" id="tkLab">キャンチケ</span>
      <div class="seg" role="group" aria-labelledby="tkLab"><button id="tk1" data-t="1" aria-pressed="false">使った</button><button id="tk0" data-t="0" aria-pressed="false">使っていない</button></div>
     </div>
+    <div class="wkrow wkopt">
+     <span class="lab" id="bfLab">イベントバフ</span>
+     <div class="seg opt" data-k="b" role="group" aria-labelledby="bfLab"><button data-v="none" aria-pressed="false">バフなし</button><button data-v="1.25" aria-pressed="false">スキル1.25倍</button><button data-v="1.5" aria-pressed="false">スキル1.5倍</button></div>
+    </div>
+    <div class="wkrow wkopt">
+     <span class="lab" id="exLab">EX</span>
+     <div class="seg opt" data-k="x" role="group" aria-labelledby="exLab"><button data-v="normal" aria-pressed="false">通常島</button><button data-v="match" aria-pressed="false">EX一致</button><button data-v="mismatch" aria-pressed="false">EX不一致</button></div>
+    </div>
+    <div class="wkmemo"><label for="wkMemo">この週のメモ</label><textarea id="wkMemo" rows="1" placeholder="この週のメモ"></textarea></div>
     <div class="wkrow wkreg"><span id="wkSt"></span><button id="wkSave" disabled>登録</button></div>
    </div>
   </div>
@@ -360,6 +407,15 @@ h3{font-size:18px;margin:26px 0 4px;font-weight:800}
     <div class="stat"><small>今月の期待値</small><strong id="sMonE">—</strong><em>個 / 1発動</em></div>
    </div>
   </div>
+ </div>
+</section>
+
+<section class="band" style="padding-bottom:0">
+ <div class="wrap panel">
+  <div class="gh"><h2>今週の曜日ごと</h2></div>
+  <p class="note" id="dLbl" style="margin:2px 0 0"></p>
+  <p class="gkey" id="dKey"></p>
+  <div class="chw" id="dWrap"><svg id="dch" height="230" role="img" aria-label="今週の曜日ごとのグラフ"></svg></div>
  </div>
 </section>
 
@@ -439,12 +495,24 @@ h3{font-size:18px;margin:26px 0 4px;font-weight:800}
 
 <section class="band" style="padding-top:0"><p class="wrap foot" id="where"></p></section>
 
+<div class="shotbg" id="shotBg" hidden role="dialog" aria-modal="true" aria-labelledby="shotTitle">
+ <div class="shotbox">
+  <div class="shothd"><h2 id="shotTitle">この週のまとめ</h2><button class="sec" id="shotClose">閉じる</button></div>
+  <img id="shotImg" alt="この週のまとめの画像">
+  <div class="acts"><button class="pri" id="shotSave">画像を保存</button><span class="note" id="shotMsg" style="margin:0"></span></div>
+  <p class="note" id="shotHint">保存ボタンが使えないときは、画像を長押しして「写真に保存」「画像を保存」を選んでください。</p>
+ </div>
+</div>
+
 <script>
 {
 const $=s=>document.getElementById(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pad=n=>String(n).padStart(2,'0');
 const now=()=>new Date();
+// ゲーム内の1日は朝4時に始まる（4:00〜翌3:59）。「今日」は今の時刻から4時間引いた日付
+const DAY_START_H=4;
+const today=()=>{const d=new Date();d.setHours(d.getHours()-DAY_START_H);return ymd(d)};
 const ymd=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const WD='日月火水木金土';
@@ -464,13 +532,16 @@ const cntTxt=s=>s.u?(s.c?`${s.c}回＋不明`:'回数不明'):s.c+'回';
 let months={}, notes={};
 // 週の記録：月曜の日付をキーに { t: true(使った)/false(使っていない)/null, i: 島 }
 let weeks={};
+// 週のイベントバフ（b）と EX（x）の選択肢
+const BUF={none:'バフなし','1.25':'スキル1.25倍','1.5':'スキル1.5倍'}, EXL={normal:'通常島',match:'EX一致',mismatch:'EX不一致'};
+const keyOf=(map,label)=>Object.keys(map).find(k=>map[k]===label)||'';
 const ISL=['ワカクサ','シアン','トープ','ウノハナ','ラピス','発電所','アンバー','ワカクサEX','シアンEX'];
 const addDays=(s,n)=>{const d=toDate(s);d.setDate(d.getDate()+n);return ymd(d)};
 const monday=s=>addDays(s,-((toDate(s).getDay()+6)%7));
 const md=s=>`${+s.slice(5,7)}/${+s.slice(8,10)}`;
 const wLabel=wk=>`${md(wk)}〜${md(addDays(wk,6))}`;
 let ready=false, mode='none', db=null, base=''; // mode: none（接続前は何も保存しない）/ db / local
-let sel=ymd(now()).slice(0,7), day=ymd(now());
+let sel=today().slice(0,7), day=today();
 const chains={}, timers={}, dirty=new Set();
 
 // 以前の形式 {n:1|4, q:回数} を {c, a} に直し、同じ日をまとめる
@@ -494,12 +565,12 @@ function persistW(wk){
  const k='w'+wk, v=weeks[wk];
  dirty.add(k);
  chains[k]=(chains[k]||Promise.resolve()).then(()=>
-  v?db.doc(`${base}/${k}`).set({wk,t:v.t,i:v.i||''}):db.doc(`${base}/${k}`).delete()
+  v?db.doc(`${base}/${k}`).set({wk,t:v.t,i:v.i||'',m:v.m||'',b:v.b||'',x:v.x||''}):db.doc(`${base}/${k}`).delete()
  ).then(()=>dirty.delete(k)).catch(e=>{$('status').textContent='保存できませんでした。通信を確認してください。';alertBar('記録をアカウントに保存できませんでした。通信を確認して、ページを開き直してください。','',null,'warn')});
 }
 function setWeek(wk,patch){
- const v={t:null,i:'',...weeks[wk],...patch};
- if(v.t==null&&!v.i)delete weeks[wk];else weeks[wk]=v;
+ const v={t:null,i:'',m:'',b:'',x:'',...weeks[wk],...patch};
+ if(v.t==null&&!v.i&&!v.m&&!v.b&&!v.x)delete weeks[wk];else weeks[wk]=v;
  persistW(wk);render();
 }
 
@@ -569,7 +640,7 @@ function showCounter(){
  if(typeof fitAll==='function')fitAll();
  $('day').value=day;
  $('dayLbl').textContent=WD[toDate(day).getDay()]+'曜';
- $('toToday').hidden=day===ymd(now());
+ $('toToday').hidden=day===today();
  const st=$('status');
  if(!ready)return;
  if(it.c==null){st.className='status';st.textContent=`${dLabel(day)}：回数不明・アメ${it.a}個（期待値の計算には入れません）`}
@@ -591,10 +662,8 @@ const ctrRO=new ResizeObserver(fitAll);ctrRO.observe(document.querySelector('.ct
 // ---- 押したときのエフェクト：アメと星がはじけて「+4」が浮かぶ ----
 const svgCandy=c=>`<svg viewBox="0 0 40 20" width="30" height="15" aria-hidden="true"><path d="M11 10 L1 3 Q-1 10 1 17Z" style="fill:var(--wrapper)"/><path d="M29 10 L39 3 Q41 10 39 17Z" style="fill:var(--wrapper)"/><circle cx="20" cy="10" r="8.5" fill="#fff6dc"/><path d="M15 3.5 Q21 10 15 16.5" style="stroke:${c}" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M22 2.5 Q27.5 10 22 17.5" style="stroke:${c}" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg>`;
 const svgStar=c=>`<svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M10 0 L12.4 7.6 L20 10 L12.4 12.4 L10 20 L7.6 12.4 L0 10 L7.6 7.6Z" style="fill:${c}"/></svg>`;
-const quiet=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
 function burst(btn,{n=10,text='',big=false}={}){
  btn.classList.remove('pop');void btn.offsetWidth;btn.classList.add('pop');
- if(quiet())return;
  // ボタンの入っている枠（.btns / .ctrs）の中に置く。画面の拡大率に左右されない位置の取り方
  const host=btn.closest('.btns,.ctrs');let x=btn.offsetWidth/2,y=btn.offsetHeight/2,p=btn;
  while(p&&p!==host){x+=p.offsetLeft;y+=p.offsetTop;p=p.offsetParent}
@@ -626,7 +695,7 @@ function got(n){
  setDay(day,addC(it.c,1),it.a+n);lastAdd={d:day,n};render();
  burst($(n===4?'add4':'add1'),n===4?{n:26,text:'+4',big:true}:{n:14,text:'+1'});
  const t=new Date();
- $('toastMsg').textContent=`${day===ymd(t)?'':dLabel(day)+' '}${pad(t.getHours())}:${pad(t.getMinutes())} アメ${n}個を記録しました`;
+ $('toastMsg').textContent=`${day===today()?'':dLabel(day)+' '}${pad(t.getHours())}:${pad(t.getMinutes())} アメ${n}個を記録しました`;
  $('toast').hidden=false;clearTimeout(got.h);got.h=setTimeout(()=>{$('toast').hidden=true},8000);
 }
 $('add1').onclick=()=>got(1);
@@ -646,7 +715,7 @@ $('undo').onclick=()=>{
 function goDay(d){if(!/^\d{4}-\d{2}-\d{2}$/.test(d))return;day=d;sel=d.slice(0,7);render()}
 $('day').addEventListener('change',()=>goDay($('day').value));
 $('prevD').onclick=()=>{const d=toDate(day);d.setDate(d.getDate()-1);goDay(ymd(d))};
-$('toToday').onclick=()=>goDay(ymd(now()));
+$('toToday').onclick=()=>goDay(today());
 $('nextD').onclick=()=>{const d=toDate(day);d.setDate(d.getDate()+1);goDay(ymd(d))};
 $('prevW').onclick=()=>goDay(addDays(day,-7));
 $('nextW').onclick=()=>goDay(addDays(day,7));
@@ -683,21 +752,26 @@ $('zVal').onclick=()=>setZoom(100);
 $('isl').insertAdjacentHTML('beforeend',ISL.map(s=>`<option>${s}</option>`).join(''));
 // 選んだ内容は下書き（wkDraft）に置き、「登録」を押したときだけ保存する
 let wkDraft=null, wkMsg='';
-const saved=wk=>({t:null,i:'',...weeks[wk]});
+const saved=wk=>({t:null,i:'',m:'',b:'',x:'',...weeks[wk]});
 function showWeek(){
  const wk=monday(day);
  const s=saved(wk);
  // 週が変わったか、まだ何も選び直していないなら、保存済みの内容を表示し直す
- const edited=wkDraft&&wkDraft.wk===wk&&(wkDraft.t!==wkDraft.b.t||wkDraft.i!==wkDraft.b.i);
- if(!edited){if(!wkDraft||wkDraft.wk!==wk){if(wkMsg!=='ok:'+wk)wkMsg=''}wkDraft={wk,t:s.t,i:s.i,b:{...s}}}
- const v=wkDraft,chg=v.t!==s.t||v.i!==s.i;
+ const same=(a,b)=>a.t===b.t&&a.i===b.i&&(a.m||'')===(b.m||'')&&(a.b||'')===(b.b||'')&&(a.x||'')===(b.x||'');
+ const edited=wkDraft&&wkDraft.wk===wk&&!same(wkDraft,wkDraft.base);
+ const moved=!wkDraft||wkDraft.wk!==wk;
+ if(!edited){if(moved){if(wkMsg!=='ok:'+wk)wkMsg=''}wkDraft={wk,t:s.t,i:s.i,m:s.m,b:s.b,x:s.x,base:{...s}}}
+ const v=wkDraft,chg=!same(v,s);
+ // 週が変わったときは必ず入れ替える。同じ週で入力中のときは書きかけを消さない
+ if(moved||document.activeElement!==$('wkMemo'))$('wkMemo').value=v.m||'';
  $('wkLbl').textContent=wLabel(wk);
  if(document.activeElement!==$('isl'))$('isl').value=v.i;
  $('tk1').setAttribute('aria-pressed',v.t===true);
  $('tk0').setAttribute('aria-pressed',v.t===false);
+ document.querySelectorAll('.seg.opt').forEach(g=>g.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',(v[g.dataset.k]||'')===b.dataset.v)));
  $('wkSave').disabled=!chg||!ready;
  const st=$('wkSt');st.className=chg?'chg':'';
- st.textContent=chg?'まだ登録していません':wkMsg==='ok:'+wk?'登録しました':(s.t!=null||s.i)?'登録済み':'';
+ st.textContent=chg?'まだ登録していません':wkMsg==='ok:'+wk?'登録しました':(s.t!=null||s.i||s.m||s.b||s.x)?'登録済み':'';
 }
 $('isl').addEventListener('change',()=>{wkDraft.i=$('isl').value;showWeek()});
 document.querySelector('.seg').addEventListener('click',e=>{
@@ -708,9 +782,97 @@ document.querySelector('.seg').addEventListener('click',e=>{
 });
 $('wkSave').onclick=()=>{
  if(!ready||!wkDraft)return;
- const {wk,t,i}=wkDraft;wkMsg='ok:'+wk;wkDraft=null;
- setWeek(wk,{t,i});
+ const {wk,t,i}=wkDraft,m=(wkDraft.m||'').trim(),b=wkDraft.b||'',x=wkDraft.x||'';wkMsg='ok:'+wk;wkDraft=null;
+ setWeek(wk,{t,i,m,b,x});
 };
+// 週のメモ：書いた内容は下書きに入り、「登録」で保存する
+$('wkMemo').addEventListener('input',()=>{wkDraft.m=$('wkMemo').value;showWeek()});
+// イベントバフ（b）と EX（x）の3択。同じボタンをもう一度押すと未記録に戻る
+document.querySelectorAll('.seg.opt').forEach(g=>g.addEventListener('click',e=>{
+ const b=e.target.closest('button[data-v]');if(!b)return;
+ const k=g.dataset.k;wkDraft[k]=wkDraft[k]===b.dataset.v?'':b.dataset.v;showWeek();
+}));
+
+// ---- スクショ：この週（月〜日）のまとめを1枚の画像にする ----
+// 色は今の見た目（いつもの・夜・海・モノトーン）から取る。var(--…) は一度要素に当てて実際の色にしてから使う
+function cssColor(v){const e=document.createElement('span');e.style.color=`var(${v})`;document.body.appendChild(e);const c=getComputedStyle(e).color;e.remove();return c}
+function rr(ctx,x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()}
+// 1日の 1個・4個の回数：回数とアメが「1回1個か4個」で割り切れるときだけ出せる
+function split14(it){if(!it||it.c==null||!fits(it.c,it.a))return null;const c4=(it.a-it.c)/3;return{c1:it.c-c4,c4}}
+async function drawShot(wk){
+ try{await document.fonts.ready}catch(e){}
+ const W=1080,H=1540,cv=document.createElement('canvas');cv.width=W;cv.height=H;
+ const g=cv.getContext('2d'),F='"M PLUS Rounded 1c","Hiragino Maru Gothic ProN","Meiryo",sans-serif';
+ const C={hero:cssColor('--hero'),on:cssColor('--on'),onsub:cssColor('--onsub'),bg:cssColor('--bg'),panel:cssColor('--panel'),ink:cssColor('--ink'),sub:cssColor('--sub'),line:cssColor('--line'),pink:cssColor('--pink'),gold:cssColor('--gold'),k4:cssColor('--k4'),k4i:cssColor('--k4i'),c1a:cssColor('--c1b'),c1i:cssColor('--c1i')};
+ const txt=(s,x,y,size,col,w='700',al='left')=>{g.font=`${w} ${size}px ${F}`;g.fillStyle=col;g.textAlign=al;g.textBaseline='alphabetic';g.fillText(s,x,y)};
+ const v=saved(wk),days=[...Array(7)].map((_,k)=>{const d=addDays(wk,k),it=getDay(d);return{d,it,s:split14(it)}});
+ const tot=sum(days.map(x=>x.it).filter(Boolean));
+ let t1=0,t4=0,ok=true;for(const x of days){if(!x.it)continue;if(x.s){t1+=x.s.c1;t4+=x.s.c4}else ok=false}
+ // 背景と上の帯
+ g.fillStyle=C.bg;g.fillRect(0,0,W,H);
+ g.fillStyle=C.hero;g.fillRect(0,0,W,400);
+ txt('Mew Candy',60,92,56,C.on,'800');
+ const sun=addDays(wk,6);
+ txt(`${wk.slice(0,4)}/${+wk.slice(5,7)}/${+wk.slice(8,10)}（月）〜 ${+sun.slice(5,7)}/${+sun.slice(8,10)}（日）`,60,150,34,C.onsub,'700');
+ // 週の項目：島・キャンチケ・イベントバフ・EX
+ const chips=[['行った島',v.i||'未記録'],['キャンチケ',v.t===true?'使った':v.t===false?'使っていない':'未記録'],['イベントバフ',BUF[v.b]||'未記録'],['EX',EXL[v.x]||'未記録']];
+ chips.forEach(([k,val],i)=>{const x=60+(i%2)*490,y=185+Math.floor(i/2)*100;g.fillStyle='rgba(255,255,255,.18)';rr(g,x,y,470,82,20);g.fill();txt(k,x+24,y+34,24,C.onsub,'700');txt(val,x+24,y+68,32,C.on,'800')});
+ // 週の合計
+ g.fillStyle=C.panel;rr(g,40,430,W-80,190,28);g.fill();
+ const big=(lab,val,unit,x,col)=>{txt(lab,x,488,26,C.sub,'700');txt(val,x,568,64,col,'800');g.font=`800 64px ${F}`;const w=g.measureText(val).width;txt(unit,x+w+8,568,28,C.sub,'700')};
+ big('発動数',tot.u&&!tot.c?'不明':String(tot.c),'回',80,C.ink);
+ big('アメ獲得数',String(tot.a),'個',400,C.ink);
+ big('1発動あたり',tot.c?(tot.ak/tot.c).toFixed(2):'—','個',730,C.ink);
+ txt(ok&&tot.c?`内訳：1個 ${t1}回・4個 ${t4}回`:'内訳：1個・4個の回数が出せない日があります',80,602,24,C.sub,'700');
+ // 日ごとの表
+ const tx=40,ty=650,tw=W-80,rowH=104;
+ g.fillStyle=C.panel;rr(g,tx,ty,tw,90+rowH*7,28);g.fill();
+ const col={d:80,c1:430,c4:570,c:710,a:850,bar:880};
+ txt('日付',col.d,ty+60,24,C.sub);txt('1個',col.c1,ty+60,24,C.sub,'700','right');txt('4個',col.c4,ty+60,24,C.sub,'700','right');txt('発動',col.c,ty+60,24,C.sub,'700','right');txt('アメ',col.a,ty+60,24,C.sub,'700','right');
+ const mxA=Math.max(1,...days.map(x=>x.it?x.it.a:0));
+ days.forEach((x,k)=>{
+  const y=ty+90+k*rowH;
+  g.fillStyle=C.line;g.fillRect(tx+24,y,tw-48,2);
+  const dc=k===5?'#2f6fbf':k===6?'#c8372e':C.ink;
+  txt(`${+x.d.slice(5,7)}/${+x.d.slice(8,10)}`,col.d,y+66,38,dc,'800');txt('月火水木金土日'[k],col.d+130,y+66,30,dc,'700');
+  const it=x.it;
+  if(!it){txt('—',col.c,y+66,34,C.sub,'700','right');return}
+  txt(x.s?String(x.s.c1):'—',col.c1,y+66,38,C.ink,'800','right');
+  // 4個は当たりなので、数字の後ろに4個獲得ボタンの色の丸
+  if(x.s&&x.s.c4){g.font=`800 38px ${F}`;const w=g.measureText(String(x.s.c4)).width;g.fillStyle=C.k4;rr(g,col.c4-w-14,y+26,w+28,54,27);g.fill();txt(String(x.s.c4),col.c4,y+66,38,C.k4i,'800','right')}
+  else txt(x.s?'0':'—',col.c4,y+66,38,C.ink,'800','right');
+  txt(it.c==null?'?':String(it.c),col.c,y+66,38,C.ink,'800','right');
+  txt(String(it.a),col.a,y+66,40,C.ink,'800','right');
+  const bw=W-80-24-col.bar,len=Math.max(6,bw*it.a/mxA);
+  g.fillStyle=C.line;rr(g,col.bar,y+42,bw,22,11);g.fill();g.fillStyle=C.pink;rr(g,col.bar,y+42,len,22,11);g.fill();
+ });
+ txt('「1個」「4個」は、その日の発動数とアメ獲得数から計算した回数です',60,H-30,22,C.sub,'700');
+ return cv;
+}
+let shotBlob=null,shotUrl='';
+$('shotBtn').onclick=async()=>{
+ const wk=monday(day);
+ $('shotTitle').textContent=`この週のまとめ（${wLabel(wk)}）`;$('shotMsg').textContent='作っています…';$('shotBg').hidden=false;
+ const cv=await drawShot(wk);
+ if(shotUrl)URL.revokeObjectURL(shotUrl);
+ shotBlob=await new Promise(r=>cv.toBlob(r,'image/png'));
+ shotUrl=URL.createObjectURL(shotBlob);$('shotImg').src=shotUrl;$('shotImg').dataset.wk=wk;$('shotMsg').textContent='';
+ // Claude の画面の中では保存ボタンが使えないので、長押しの案内だけにする
+ $('shotSave').hidden=inClaude;
+ $('shotHint').textContent=inClaude?'この画面では保存ボタンが使えません。画像を長押し（パソコンでは右クリック）して保存してください。':'保存ボタンが使えないときは、画像を長押しして「写真に保存」「画像を保存」を選んでください。';
+ $('shotClose').focus();
+};
+$('shotSave').onclick=async()=>{
+ if(!shotBlob)return;
+ const name=`mew-candy-${($('shotImg').dataset.wk||'').replace(/-/g,'')}.png`,file=new File([shotBlob],name,{type:'image/png'});
+ // スマホ：共有画面から「画像を保存」できる。だめならファイルとしてダウンロード
+ try{if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:'Mew Candy'});$('shotMsg').textContent='';return}}catch(e){if(e&&e.name==='AbortError')return}
+ const a=document.createElement('a');a.href=shotUrl;a.download=name;document.body.appendChild(a);a.click();a.remove();$('shotMsg').textContent='画像を保存しました';
+};
+const closeShot=()=>{$('shotBg').hidden=true;$('shotBtn').focus()};
+$('shotClose').onclick=closeShot;
+$('shotBg').addEventListener('click',e=>{if(e.target===$('shotBg'))closeShot()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('shotBg').hidden)closeShot()});
 
 // ---- 週別・月別の集計 ----
 // 日付のある記録だけを週に振り分ける（「月のまとめ」は週別には入らない）
@@ -722,7 +884,7 @@ function weekSeries(){
  const out=[];
  // 記録のない週も0として並べ、時間の流れが見えるようにする（最大2年分）
  for(let w=ks[0],n=0;w<=ks[ks.length-1]&&n<110;w=addDays(w,7),n++){
-  const v=weeks[w]||{};out.push({k:w,lab:md(w),full:wLabel(w),...sum(by[w]),t:v.t,i:v.i||''});
+  const v=weeks[w]||{};out.push({k:w,lab:md(w),full:wLabel(w),...sum(by[w]),t:v.t,i:v.i||'',m:v.m||'',b:v.b||'',x:v.x||''});
  }
  return out;
 }
@@ -742,43 +904,68 @@ function drawChart(){
  const svg=$('ch'),wrap=$('chWrap'),data=gMode==='w'?weekSeries():monthSeries();
  const has=data.some(d=>d.a);
  wrap.hidden=!has;$('chEmpty').hidden=has;
- $('gKey').innerHTML=gMode==='w'
-  ?'<span><i style="background:var(--gold)"></i>キャンチケを使った週のアメ</span><span><i style="background:var(--pink)"></i>使っていない・未記録の週</span><span><i class="ln" style="background:var(--ink)"></i>1発動あたりの期待値（右の目盛り）</span>'
-  :'<span><i style="background:var(--pink)"></i>月のアメ</span><span><i class="ln" style="background:var(--ink)"></i>1発動あたりの期待値（右の目盛り）</span>';
+ // 凡例：発動数（回）と獲得数（アメの個数）の2本。週別ではキャンチケを使った週に星を付ける
+ const star=(cx,cy,r,st)=>`<path d="M${cx} ${cy-r} L${cx+r*.25} ${cy-r*.25} L${cx+r} ${cy} L${cx+r*.25} ${cy+r*.25} L${cx} ${cy+r} L${cx-r*.25} ${cy+r*.25} L${cx-r} ${cy} L${cx-r*.25} ${cy-r*.25}Z" style="${st}"/>`;
+ $('gKey').innerHTML='<span><i style="background:var(--gold)"></i>発動数（回）</span><span><i style="background:var(--pink)"></i>獲得数（アメの個数）</span><span><i class="ln" style="background:var(--ink)"></i>1発動あたりの期待値（右の目盛り）</span>'
+  +(gMode==='w'?`<span><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true" style="vertical-align:-2px;margin-right:4px">${star(7,7,6.5,'fill:var(--ink)')}</svg>キャンチケを使った週</span>`:'');
  const monthOnly=Object.values(months).flat().some(x=>x.d.length===7);
  $('gNote').textContent=gMode==='w'&&monthOnly?'「月のまとめ」で入れた分は日付がないので、週別には入りません。':'';
  if(!has){svg.innerHTML='';return}
- // 画面の幅にいつも収める（横にはみ出さない）。棒が細くなったら数字や目盛りを間引く
- const W=wrap.clientWidth||600,narrow=W<480;
- const L=narrow?34:44,R=narrow?30:40,T=18,B=40,H=narrow?230:270;
- const step=(W-L-R)/data.length,ih=H-T-B;
- const mx=Math.max(...data.map(d=>d.a)),top=Math.max(4,Math.ceil(mx/(mx>40?20:4))*(mx>40?20:4));
- const y=v=>T+ih-(v/top)*ih, ye=e=>T+ih-((Math.min(Math.max(e,1),4)-1)/3)*ih;
- let s='';
- for(const v of [0,top/2,top]){s+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" style="stroke:var(--line)"/><text x="${L-8}" y="${y(v)+4}" text-anchor="end">${v}</text>`}
- for(const e of [1,2,3,4])s+=`<text x="${W-R+8}" y="${ye(e)+4}">${e}.0</text>`;
- s+=`<text x="${L-8}" y="${T-6}" text-anchor="end">個</text>`;
- const every=Math.ceil((gMode==='m'?44:38)/step); // 日付の文字が重ならない間隔で出す
- data.forEach((d,i)=>{
-  const x=L+i*step,bw=step*0.68,bx=x+(step-bw)/2,col=d.t===true?'var(--gold)':'var(--pink)';
-  const tip=`${d.full}：${cntTxt(d)}・アメ${d.a}個${d.c?`・期待値${ev(d.c,d.ak)}`:''}${d.i?'・'+d.i:''}${d.t===true?'・キャンチケ使用':d.t===false?'・キャンチケなし':''}`;
-  if(d.a)s+=`<rect x="${bx}" y="${y(d.a)}" width="${bw}" height="${T+ih-y(d.a)}" rx="4" style="fill:${col}"><title>${svgEsc(tip)}</title></rect>`;
-  if(d.a&&step>=String(d.a).length*7.5+3)s+=`<text x="${x+step/2}" y="${y(d.a)-5}" text-anchor="middle" style="fill:var(--ink)">${d.a}</text>`;
-  if(i%every===0)s+=`<text x="${x+step/2}" y="${H-B+20}" text-anchor="middle">${svgEsc(d.lab)}</text>`;
- });
- // 期待値の折れ線：回数がわかる期間だけをつなぐ
- let seg=[];const segs=[];
- data.forEach((d,i)=>{if(d.c){seg.push([L+i*step+step/2,ye(d.ak/d.c)])}else if(seg.length){segs.push(seg);seg=[]}});
- if(seg.length)segs.push(seg);
- for(const g of segs){
-  // 棒と同じ色でも見えるよう、背景色のふちを付けてから線を引く
-  if(g.length>1){const pts=g.map(p=>p.join(',')).join(' ');s+=`<polyline points="${pts}" fill="none" style="stroke:var(--panel)" stroke-width="6" stroke-linejoin="round"/><polyline points="${pts}" fill="none" style="stroke:var(--ink)" stroke-width="2" stroke-linejoin="round"/>`}
-  for(const p of g)s+=`<circle cx="${p[0]}" cy="${p[1]}" r="3.5" style="fill:var(--panel);stroke:var(--ink)" stroke-width="2"/>`;
- }
- svg.setAttribute('width',W);svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=s;
+ barChart(svg,wrap,data,{stars:gMode==='w',labW:gMode==='m'?44:38});
  if(gScroll){wrap.scrollLeft=wrap.scrollWidth;gScroll=false}
 }
+const starPath=(cx,cy,r,st)=>`<path d="M${cx} ${cy-r} L${cx+r*.25} ${cy-r*.25} L${cx+r} ${cy} L${cx+r*.25} ${cy+r*.25} L${cx} ${cy+r} L${cx-r*.25} ${cy+r*.25} L${cx-r} ${cy} L${cx-r*.25} ${cy-r*.25}Z" style="${st}"/>`;
+// 発動数・獲得数の2本の棒＋期待値の折れ線（右の目盛り 1.0〜2.5）を描く。「アメの推移」と「今週の曜日ごと」で共通
+function barChart(svg,wrap,data,{stars=false,labW=38,allLabels=false}={}){
+ const star=starPath;
+ // 画面の幅にいつも収める（横にはみ出さない）。棒が細くなったら数字や目盛りを間引く
+ const W=wrap.clientWidth||600,narrow=W<480;
+ // 全部の日付を出すとき、横に入らなければ斜めにする
+ const tilt=allLabels&&(W-(narrow?66:84))/data.length<labW;
+ const L=narrow?34:44,R=narrow?32:40,T=26,B=tilt?58:40,H=(narrow?230:270)+(tilt?18:0);
+ const step=(W-L-R)/data.length,ih=H-T-B;
+ const mx=Math.max(...data.map(d=>Math.max(d.a,d.c))),top=Math.max(4,Math.ceil(mx/(mx>40?20:4))*(mx>40?20:4));
+ const y=v=>T+ih-(v/top)*ih;
+ // 期待値の目盛りは 1.0〜2.5（4個は1/3程度しか出ないので、実際の値は2前後に集まる）。2.5を超えたら上端に貼りつける
+ const EMIN=1,EMAX=2.5,ye=e=>T+ih-((Math.min(Math.max(e,EMIN),EMAX)-EMIN)/(EMAX-EMIN))*ih;
+ let s='';
+ for(const v of [0,top/2,top]){s+=`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" style="stroke:var(--line)"/><text x="${L-8}" y="${y(v)+4}" text-anchor="end">${v}</text>`}
+ for(const e of [1,1.5,2,2.5])s+=`<text x="${W-R+6}" y="${ye(e)+4}">${e.toFixed(1)}</text>`;
+ const every=Math.ceil(labW/step); // 日付の文字が重ならない間隔で出す
+ data.forEach((d,i)=>{
+  // 1つの期間に棒2本：左が発動数、右が獲得数
+  const x=L+i*step,gw=step*0.76,bw=gw/2,gx=x+(step-gw)/2;
+  const tip=`${d.full}：発動${d.u&&!d.c?'数不明':d.c+'回'+(d.u?'＋不明':'')}・獲得${d.a}個${d.i?'・'+d.i:''}${d.t===true?'・キャンチケ使用':d.t===false?'・キャンチケなし':''}`;
+  const bar=(v,bx,col)=>{if(!v)return;s+=`<rect x="${bx}" y="${y(v)}" width="${Math.max(1,bw-1)}" height="${T+ih-y(v)}" rx="${Math.min(4,bw/3)}" style="fill:${col}"><title>${svgEsc(tip)}</title></rect>`;
+   if(bw>=String(v).length*7.5+2)s+=`<text x="${bx+bw/2}" y="${y(v)-5}" text-anchor="middle" style="fill:var(--ink)">${v}</text>`};
+  bar(d.c,gx,'var(--gold)');bar(d.a,gx+bw,'var(--pink)');
+  // キャンチケを使った週は、棒の上に星
+  if(stars&&d.t===true){const hi=y(Math.max(d.a,d.c));s+=star(x+step/2,Math.max(9,hi-(bw>=22?22:10)),Math.min(7,step/3),'fill:var(--ink)')}
+  if(tilt)s+=`<text x="${x+step/2+4}" y="${H-B+16}" text-anchor="end" transform="rotate(-35 ${x+step/2+4} ${H-B+16})">${svgEsc(d.lab)}</text>`;
+  else if(allLabels||i%every===0)s+=`<text x="${x+step/2}" y="${H-B+20}" text-anchor="middle">${svgEsc(d.lab)}</text>`;
+ });
+ // 期待値の折れ線：回数がわかる期間だけをつなぐ。棒と重なっても見えるよう、背景色のふちを付けてから線を引く
+ let seg=[];const segs=[];
+ data.forEach((d,i)=>{if(d.c){seg.push([L+i*step+step/2,ye(d.ak/d.c),d.ak/d.c])}else if(seg.length){segs.push(seg);seg=[]}});
+ if(seg.length)segs.push(seg);
+ for(const g of segs){
+  if(g.length>1){const pts=g.map(p=>p[0]+','+p[1]).join(' ');s+=`<polyline points="${pts}" fill="none" style="stroke:var(--panel)" stroke-width="6" stroke-linejoin="round"/><polyline points="${pts}" fill="none" style="stroke:var(--ink)" stroke-width="2" stroke-linejoin="round"/>`}
+  for(const p of g)s+=`<circle cx="${p[0]}" cy="${p[1]}" r="3.5" style="fill:var(--panel);stroke:var(--ink)" stroke-width="2"><title>期待値 ${p[2].toFixed(2)}</title></circle>`;
+ }
+ svg.setAttribute('width',W);svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.innerHTML=s;
+}
 const chRO=new ResizeObserver(()=>drawChart());chRO.observe($('chWrap'));
+
+// ---- 今週（月曜〜日曜）の曜日ごとのグラフ。週別・月別の切り替えに関係なくいつも出す ----
+function drawDays(){
+ const wk=monday(today()),svg=$('dch'),wrap=$('dWrap');
+ const data=[...Array(7)].map((_,k)=>{const d=addDays(wk,k),it=getDay(d);return{k:d,lab:String(+d.slice(8,10)),full:dLabel(d),...sum(it?[it]:[])}});
+ const s=sum(data.map(d=>getDay(d.k)).filter(Boolean));
+ $('dLbl').textContent=`${wLabel(wk)}　${cntTxt(s)}・アメ${s.a}個${s.c?`・期待値 ${ev(s.c,s.ak)}`:''}`;
+ $('dKey').innerHTML='<span><i style="background:var(--gold)"></i>発動数（回）</span><span><i style="background:var(--pink)"></i>獲得数（アメの個数）</span><span><i class="ln" style="background:var(--ink)"></i>1発動あたりの期待値（右の目盛り）</span>';
+ barChart(svg,wrap,data,{labW:22,allLabels:true});
+}
+const dRO=new ResizeObserver(()=>drawDays());dRO.observe($('dWrap'));
 const gTabs=[['gW','w'],['gM','m']];
 gTabs.forEach(([id,m])=>$(id).onclick=()=>{gMode=m;gScroll=true;gTabs.forEach(([i2,m2])=>$(i2).setAttribute('aria-selected',m2===m));drawChart();renderCmp()});
 
@@ -797,21 +984,21 @@ function renderCmp(){
   `<div><h3>キャンチケの有無で比べる</h3>${a||'<p class="note">週ごとにキャンチケを使ったかを記録すると、ここで比べられます。</p>'}</div>`
   +`<div><h3>島ごとに比べる</h3>${b||'<p class="note">週ごとに行った島を記録すると、ここで比べられます。</p>'}</div>`;
  // 週の一覧（新しい順）。押すとその週を上で編集できる
- const list=weekSeries().filter(d=>d.a||d.i||d.t!=null).reverse();
+ const list=weekSeries().filter(d=>d.a||d.i||d.m||d.b||d.x||d.t!=null).reverse();
  $('wkHead').hidden=gMode!=='w'||!list.length;
  $('wkList').innerHTML=gMode!=='w'||!list.length?'':list.map(d=>{
   // 開くと日ごとの内訳と「修正」「クリア」ボタンが出る
   const days=[...Array(7)].map((_,k)=>{const dd=addDays(d.k,k),it=getDay(dd);
    return `<div class="wd2${k>4?' we':''}"><span>${md(dd)}（${WD[toDate(dd).getDay()]}）</span><span>${it?`${cTxt(it.c)}・<b>${it.a}個</b>`:'—'}</span></div>`}).join('');
-  return `<details class="wkd" data-w="${esc(d.k)}"${wkOpen.has(d.k)?' open':''}><summary><span class="dn">${esc(d.full)}<br><span class="tk${d.t===true?' on':''}">${d.t===true?'キャンチケあり':d.t===false?'キャンチケなし':'キャンチケ未記録'}</span> ${d.i?esc(d.i):'<span class="note">島未記録</span>'}</span><span class="dv"><b>${cntTxt(d)}・${d.a}個</b><br>${d.c?ev(d.c,d.ak)+'個/回':''}</span></summary>
-   <div class="wkb"><div class="wdays">${days}</div><div class="acts"><button class="pri" data-fix="${esc(d.k)}">修正</button><button class="sec" data-clr="${esc(d.k)}">この週をクリア</button></div></div></details>`;
+  return `<details class="wkd" data-w="${esc(d.k)}"${wkOpen.has(d.k)?' open':''}><summary><span class="dn">${esc(d.full)}<br><span class="tk${d.t===true?' on':''}">${d.t===true?'キャンチケあり':d.t===false?'キャンチケなし':'キャンチケ未記録'}</span> ${d.i?esc(d.i):'<span class="note">島未記録</span>'}${d.b?` <span class="tk op">${BUF[d.b]||''}</span>`:''}${d.x?` <span class="tk op">${EXL[d.x]||''}</span>`:''}${d.m?`<span class="wkm">${esc(d.m.replace(/\n/g,' / '))}</span>`:''}</span><span class="dv"><b>${cntTxt(d)}・${d.a}個</b><br>${d.c?ev(d.c,d.ak)+'個/回':''}</span></summary>
+   <div class="wkb"><div class="wdays">${days}</div>${d.m?`<p class="wkmf">${esc(d.m)}</p>`:''}<div class="acts"><button class="pri" data-fix="${esc(d.k)}">修正</button><button class="sec" data-clr="${esc(d.k)}">この週をクリア</button></div></div></details>`;
  }).join('');
 }
 const wkOpen=new Set();
 $('wkList').addEventListener('toggle',e=>{const w=e.target.dataset&&e.target.dataset.w;if(w){if(e.target.open)wkOpen.add(w);else wkOpen.delete(w)}},true);
 // 修正：上のカウンターと週の欄でその週を開く（今週なら今日、それ以外は週の月曜）
 function openCalWeek(w){
- const td=ymd(now());
+ const td=today();
  goDay(td>=w&&td<=addDays(w,6)?td:w);
  window.scrollTo({top:0});
 }
@@ -847,7 +1034,7 @@ $('wkList').addEventListener('click',e=>{
 });
 
 function render(){
- showCounter();showWeek();drawChart();renderCmp();
+ showCounter();showWeek();drawChart();drawDays();renderCmp();
  // カレンダーは、開いていて書きかけがないときだけ最新の記録で描き直す
  if(!$('pCal').hidden&&!calDirty())buildCal();
  const cm=day.slice(0,7), ms=sum(months[cm]);
@@ -949,7 +1136,7 @@ let calD={};
 const calDirty=()=>Object.keys(calD).length>0;
 const zen=s=>s.replace(/[０-９]/g,c=>String.fromCharCode(c.charCodeAt(0)-65248)).replace(/[^\d]/g,'');
 // その月の「今日より前」の記録（日ごとの分と月のまとめ）を合計したもの
-function pastOf(ym){const td=ymd(now());return (months[ym]||[]).filter(x=>x.d.length===7||x.d<td)}
+function pastOf(ym){const td=today();return (months[ym]||[]).filter(x=>x.d.length===7||x.d<td)}
 function storedMonth(ym){
  const l=pastOf(ym);if(!l.length)return{c:'',a:''};
  const s=sum(l);return{c:s.u?'':String(s.c),a:String(s.a)};
@@ -965,7 +1152,7 @@ function rowInfo(v){
  return c?`期待値 ${ev(c,a)}`:'回数不明';
 }
 function buildCal(){
- const td=ymd(now()),cur=td.slice(0,7);let h='<div class="mgh"><span>月</span><span>発動回数</span><span>アメ</span><span></span></div>';
+ const td=today(),cur=td.slice(0,7);let h='<div class="mgh"><span>月</span><span>発動回数</span><span>アメ</span><span></span></div>';
  let [y,m]=CAL_START.split('-').map(Number);
  for(let n=0;n<120;n++){
   const ym=`${y}-${pad(m)}`;if(ym>cur)break;
@@ -1001,7 +1188,7 @@ $('cal').addEventListener('input',e=>{
 $('calReset').onclick=()=>{calD={};buildCal()};
 $('calSave').onclick=()=>{
  if(!ready||!calDirty())return;
- const td=ymd(now());
+ const td=today();
  for(const ym in calD){
   // その月の今日より前の記録を、月のまとめ1件に置き換える（今日からの日ごとの記録は残す）
   const v=calD[ym],a=+(v.a||0),c=v.c===''?(a?null:0):+v.c;
@@ -1029,9 +1216,10 @@ function parse(text,defY){
   let m,line=raw.trim();if(!line)continue;
   // バックアップの月メモ：# 2026/05 メモ：…（メモの文はそのまま戻す）
   // バックアップの週：# 週 2026/12/14 島：ワカクサ キャンチケ：あり
-  if((line[0]==='#'||line[0]==='＃')&&(m=line.match(/^[#＃]\s*週\s*(\d{4})\/(\d{1,2})\/(\d{1,2})\s*島[:：]\s*(\S+)\s*キャンチケ[:：]\s*(\S+)/))){
+  if((line[0]==='#'||line[0]==='＃')&&(m=line.match(/^[#＃]\s*週\s*(\d{4})\/(\d{1,2})\/(\d{1,2})\s*島[:：]\s*(\S+)\s*キャンチケ[:：]\s*(\S+?)(?:\s+バフ[:：]\s*(\S+))?(?:\s+EX[:：]\s*(\S+))?(?:\s+メモ[:：](.*))?$/))){
    const wk=monday(`${m[1]}-${pad(m[2])}-${pad(m[3])}`),i=ISL.includes(m[4])?m[4]:'',t=m[5]==='あり'?true:m[5]==='なし'?false:null;
-   if(i||t!=null)pWeeks[wk]={t,i};continue;
+   const bb=keyOf(BUF,m[6]),xx=keyOf(EXL,m[7]),mm=(m[8]||'').trim().split(' / ').join('\n');
+   if(i||t!=null||mm||bb||xx)pWeeks[wk]={t,i,m:mm,b:bb,x:xx};continue;
   }
   if(line[0]==='#'||line[0]==='＃'){if(m=line.match(/^[#＃]\s*(\d{4})\/(\d{1,2})\s*メモ[:：](.*)$/))pNotes[`${m[1]}-${pad(m[2])}`]=m[3].trim().split(' / ').join('\n');continue}
   line=z(line);
@@ -1098,18 +1286,18 @@ const LSB='mew-candy-lastbackup';
 function backupText(){
  const rows=[];for(const k of Object.keys(months).sort())for(const x of months[k].slice().sort((a,b)=>a.d.localeCompare(b.d)))rows.push(`${x.d.replace(/-/g,'/')},${x.c==null?'?':x.c},${x.a}`);
  const ms=Object.keys(notes).filter(k=>notes[k]).sort().map(k=>`# ${k.replace('-','/')} メモ：${notes[k].replace(/\n/g,' / ')}`);
- const ws=Object.keys(weeks).sort().map(k=>{const v=weeks[k];return `# 週 ${k.replace(/-/g,'/')} 島：${v.i||'-'} キャンチケ：${v.t===true?'あり':v.t===false?'なし':'-'}`});
- return {n:rows.length,txt:`# ミュウのアメ記録 バックアップ ${ymd(now())}\n日付,回数,アメ\n`+rows.join('\n')+(ms.length?'\n\n'+ms.join('\n'):'')+(ws.length?'\n\n'+ws.join('\n'):'')+'\n'};
+ const ws=Object.keys(weeks).sort().map(k=>{const v=weeks[k];return `# 週 ${k.replace(/-/g,'/')} 島：${v.i||'-'} キャンチケ：${v.t===true?'あり':v.t===false?'なし':'-'} バフ：${BUF[v.b]||'-'} EX：${EXL[v.x]||'-'}${v.m?' メモ：'+v.m.replace(/\n/g,' / '):''}`});
+ return {n:rows.length,txt:`# Mew Candy バックアップ ${today()}\n日付,回数,アメ\n`+rows.join('\n')+(ms.length?'\n\n'+ms.join('\n'):'')+(ws.length?'\n\n'+ws.join('\n'):'')+'\n'};
 }
 function showLast(){
  let v='';try{v=localStorage.getItem(LSB)||''}catch(e){}
  const el=$('lastBk');
  if(!v){el.textContent='まだバックアップしていません';el.className='last old';return}
- const days=Math.round((toDate(ymd(now()))-toDate(v))/864e5);
+ const days=Math.round((toDate(today())-toDate(v))/864e5);
  el.textContent=`最後のバックアップ：${+v.slice(5,7)}/${+v.slice(8,10)}（${days?days+'日前':'今日'}）`;
  el.className='last'+(days>=30?' old':'');
 }
-function backedUp(msg){try{localStorage.setItem(LSB,ymd(now()))}catch(e){}$('cMsg').textContent=msg;showLast()}
+function backedUp(msg){try{localStorage.setItem(LSB,today())}catch(e){}$('cMsg').textContent=msg;showLast()}
 $('copy').onclick=async()=>{
  const b=backupText();
  try{await navigator.clipboard.writeText(b.txt);backedUp(`${b.n}行をコピーしました。メモ帳などに貼って保管してください`)}
@@ -1119,7 +1307,7 @@ if(!inClaude){
  $('dl').hidden=false;
  $('dl').onclick=()=>{
   const b=backupText(),u=URL.createObjectURL(new Blob([b.txt],{type:'text/plain'}));
-  const a=document.createElement('a');a.href=u;a.download=`mew-candy-${ymd(now()).replace(/-/g,'')}.txt`;
+  const a=document.createElement('a');a.href=u;a.download=`mew-candy-${today().replace(/-/g,'')}.txt`;
   document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1000);
   backedUp(`${b.n}行をファイルに保存しました`);
  };
@@ -1127,7 +1315,7 @@ if(!inClaude){
   $('share').hidden=false;
   $('share').onclick=async()=>{
    const b=backupText();
-   try{await navigator.share({title:'ミュウのアメ記録 バックアップ',text:b.txt});backedUp(`${b.n}行を送りました`)}
+   try{await navigator.share({title:'Mew Candy バックアップ',text:b.txt});backedUp(`${b.n}行を送りました`)}
    catch(e){if(e&&e.name!=='AbortError')$('cMsg').textContent='送れませんでした。コピーを使ってください'}
   };
  }
@@ -1168,7 +1356,7 @@ function offerMigrate(){
   ts.forEach(persist);
   for(const w in lw){if(!weeks[w]){weeks[w]=lw[w];persistW(w)}}
   // 念のため元の内容を別の名前で残してから、移した分を消す
-  try{localStorage.setItem('mew-candy-moved-'+ymd(now()),JSON.stringify({m:lm,n:ln,w:lw}));localStorage.removeItem(LS);localStorage.removeItem(LSN);localStorage.removeItem(LSW)}catch(e){}
+  try{localStorage.setItem('mew-candy-moved-'+today(),JSON.stringify({m:lm,n:ln,w:lw}));localStorage.removeItem(LS);localStorage.removeItem(LSN);localStorage.removeItem(LSW)}catch(e){}
   render();alertBar('この端末の記録をアカウントに移しました。','',null,'ok');
  },'warn');
 }
@@ -1200,7 +1388,7 @@ async function connect(){
    const next={},nn={},nw={};
    for(const s of snap.docs){
     const v=s.data();
-    if(v.wk){nw[v.wk]={t:v.t==null?null:!!v.t,i:v.i||''};continue}
+    if(v.wk){nw[v.wk]={t:v.t==null?null:!!v.t,i:v.i||'',m:v.m||'',b:v.b||'',x:v.x||''};continue}
     const k=v.ym||s.id;const l=norm(v.items);if(l.length)next[k]=l;if(v.memo)nn[k]=v.memo;
    }
    // まだ保存し終えていない月・週は手元の値を優先
